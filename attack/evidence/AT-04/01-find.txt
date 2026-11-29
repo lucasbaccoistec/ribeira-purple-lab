@@ -1,0 +1,32 @@
+AT-04 — AD CS ESC1: descoberta do modelo vulneravel
+Kali -> DC01 (192.168.64.10), autenticado como ana.teste (utilizador normal)
+
+$ certipy-ad find -u 'ana.teste@ribeira.test' -p '********' -dc-ip 192.168.64.10 -vulnerable -stdout
+Certipy v5.1.0
+
+Certificate Authority:
+  CA Name            : Ribeira-CA
+  DNS Name           : DC01.ribeira.test
+  Request Disposition: Issue
+  User Specified SAN : Disabled        (ESC6 nao presente — nao e preciso para o ESC1)
+  Web Enrollment     : HTTP/HTTPS Disabled (pedido faz-se por RPC)
+
+Certificate Template:
+  Template Name            : RibeiraVPN
+  Enabled                  : True
+  Client Authentication    : True
+  Enrollee Supplies Subject: True               <- o requerente escolhe o "dono" do certificado
+  Requires Manager Approval: False              <- ninguem valida o pedido
+  Extended Key Usage       : Client Authentication
+  Enrollment Rights        : RIBEIRA.TEST\Domain Users   <- qualquer utilizador do dominio
+  [!] Vulnerabilities
+    ESC1 : Enrollee supplies subject and template allows client authentication.
+
+Leitura:
+  As quatro condicoes do ESC1 estao todas presentes:
+   1) baixo privilegio pode inscrever-se (Domain Users),
+   2) o requerente fornece o subject/SAN (Enrollee Supplies Subject),
+   3) o certificado serve para autenticacao de cliente (Client Authentication EKU),
+   4) nao ha aprovacao de gestor.
+  => qualquer utilizador do dominio pode pedir um certificado "em nome de" outra conta,
+     incluindo o Administrator, e usa-lo para se autenticar como ela.
