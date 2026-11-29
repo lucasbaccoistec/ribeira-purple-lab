@@ -1,0 +1,30 @@
+AT-01 — Enumeracao de utilizadores do dominio (autenticado como ana.teste)
+Kali -> DC01 (192.168.64.10), ribeira.test
+Palavra-passe redigida (********): nao se guardam segredos no repositorio.
+
+$ nxc smb dc01.ribeira.test -u ana.teste -p '********'
+SMB   192.168.64.10   445   DC01   [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:ribeira.test) (signing:True) (SMBv1:None) (Null Auth:True)
+SMB   192.168.64.10   445   DC01   [+] ribeira.test\ana.teste:********
+
+$ nxc ldap dc01.ribeira.test -u ana.teste -p '********' --users
+LDAP  192.168.64.10   389   DC01   [+] ribeira.test\ana.teste:********
+LDAP  192.168.64.10   389   DC01   [*] Enumerated 11 domain users: ribeira.test
+ -Username-        -Last PW Set-        -BadPW-  -Description-
+ Administrator     2026-11-25 23:21:10  0   Built-in account for administering the computer/domain
+ Guest             <never>              0   Built-in account for guest access to the computer/domain
+ krbtgt            2026-11-26 00:02:22  0   Key Distribution Center Service Account
+ ana.teste         2026-11-26 00:29:43  0
+ ana.ferreira      2026-11-27 16:52:12  0
+ bruno.costa       2026-11-27 16:52:26  0
+ carla.sousa       2026-11-27 16:52:41  0
+ diogo.lopes       2026-11-27 16:52:57  0
+ eva.martins       2026-11-27 16:53:11  0
+ svc-backup        2026-11-27 18:59:52  0   Conta de servico do backup SQL (laboratorio Ribeira)
+ adm.ti            2026-11-27 19:07:10  0   Administrador de TI (laboratorio Ribeira)
+
+Observacoes:
+- 11 contas. 6 utilizadores "pessoa" (ana.teste + 5 funcionarios), svc-backup (conta de servico) e adm.ti (admin de TI).
+- As descricoes das contas revelam a sua funcao ao atacante: "backup SQL" e "Administrador de TI".
+  Isto por si so ja orienta o ataque (alvos: svc-backup via Kerberoasting, adm.ti como conta privilegiada).
+- A enumeracao LDAP autenticada nao deixa, por omissao, registo util no Security log do DC
+  -> ponto cego de detecao (ver detections/, a abordar na semana 3).

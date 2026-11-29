@@ -1,0 +1,24 @@
+AT-01 — Membros dos grupos privilegiados (autenticado como ana.teste)
+Kali -> DC01 (192.168.64.10), ribeira.test
+Palavra-passe redigida (********).
+
+$ for g in "Suporte-TI" "Admins-TI" "Domain Admins"; do echo "===== $g ====="; \
+    nxc ldap dc01.ribeira.test -u ana.teste -p '********' --groups "$g"; done
+
+===== Suporte-TI =====
+  svc-backup
+===== Admins-TI =====
+  adm.ti
+===== Domain Admins =====
+  Administrator
+
+Mapa de privilegios confirmado:
+- svc-backup pertence a Suporte-TI.
+- adm.ti pertence a Admins-TI.
+- Domain Admins = apenas Administrator (a adm.ti NAO e Domain Admin).
+
+Leitura para a cadeia:
+- Partir svc-backup (Kerberoasting) da-nos um membro de Suporte-TI.
+- Suporte-TI tem ForceChangePassword sobre adm.ti (VULN-002) -> controlo da adm.ti.
+- adm.ti e admin de TI (a validar: admin local na WS01) -> ponte para a WS01 e a sua delegacao.
+- O Domain Admin propriamente dito chega-se por ESC1 (cert de Administrator) ou pela delegacao -> DCSync.

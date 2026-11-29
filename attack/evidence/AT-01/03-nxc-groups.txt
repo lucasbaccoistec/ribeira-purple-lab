@@ -1,0 +1,31 @@
+AT-01 — Enumeracao de grupos do dominio (autenticado como ana.teste)
+Kali -> DC01 (192.168.64.10), ribeira.test
+Palavra-passe redigida (********).
+
+$ nxc ldap dc01.ribeira.test -u ana.teste -p '********' --groups
+
+Grupos internos relevantes (contagem de membros):
+ Administrators            3
+ Domain Admins             1    <- topo do dominio (alvo final)
+ Enterprise Admins         1
+ Schema Admins             1
+ Cert Publishers           1
+ Certificate Service DCOM Access  1
+
+Grupos proprios do cenario Ribeira:
+ GRP-Administracao         1
+ GRP-Financeiro            1
+ GRP-RecursosHumanos       1
+ GRP-Comercial             1
+ GRP-TI                    1
+ Suporte-TI                1    <- ligado a VULN-002 (ForceChangePassword sobre adm.ti)
+ Admins-TI                 1    <- onde esta a adm.ti
+
+(Lista completa de ~55 grupos no terminal; aqui so o que importa a cadeia.)
+
+Observacoes:
+- O dominio tem poucos membros em grupos privilegiados (Domain Admins = 1), o que e bom,
+  mas a cadeia nao precisa de forcar o Domain Admins diretamente: ha caminhos laterais
+  (Kerberoasting -> ACL -> adm.ti, e AD CS ESC1 -> Administrator) que la chegam.
+- Proximo passo do recon: ver OS MEMBROS de Suporte-TI, Admins-TI e Domain Admins,
+  para confirmar o caminho de privilegios antes de atacar.
