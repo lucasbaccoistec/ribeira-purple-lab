@@ -1,0 +1,20 @@
+AT-05 — LLMNR/NBT-NS poisoning: captura de credencial na rede
+Kali (192.168.64.7) <-> WS01 (192.168.64.5)
+Responder a escutar em eth0; desafio fixo 1122334455667788.
+Disparo: na WS01 (sessao de bruno.costa), acesso a \\srvfiles (nome inexistente, sem pontos).
+Hora da captura (WET = UTC): ~2026-11-29 15:02
+
+Responder envenenou os pedidos de nome e apanhou a autenticacao:
+  [LLMNR] Poisoned answer sent to 192.168.64.5 for name srvfiles
+  [SMB] NTLMv2-SSP Client   : 192.168.64.5
+  [SMB] NTLMv2-SSP Username : RIBEIRA\bruno.costa
+  [SMB] NTLMv2-SSP Hash     : ********   (NetNTLMv2 redigido — material que se parte)
+
+Resultado: credencial de dominio (bruno.costa) capturada so por estar na mesma rede
+e um utilizador ter escrito mal um nome de servidor. Sem tocar na WS01 a partir do Kali.
+
+A investigar (metade "NTLMv1" da VULN-004):
+  O hash veio em NetNTLMv2, nao NTLMv1, apesar de a VULN-004 ter posto LmCompatibilityLevel=2.
+  Hipotese principal: a WS01 e Windows 11 24H2+, que REMOVEU o NTLMv1 do SO
+  (nesse caso o downgrade e mitigado pelo proprio sistema, independentemente do registo).
+  A confirmar com a versao do Windows e o valor efetivo de LmCompatibilityLevel na WS01.

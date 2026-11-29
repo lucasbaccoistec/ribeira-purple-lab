@@ -1,0 +1,22 @@
+AT-05 — Tentativa de quebra do NetNTLMv2 capturado (bruno.costa)
+Kali, John the Ripper, hash em /usr/share/responder/logs/SMB-NTLMv2-SSP-192.168.64.5.txt
+
+Tentativa 1 — rockyou (~14 milhoes):
+  $ john --format=netntlmv2 --wordlist=/usr/share/wordlists/rockyou.txt <hash>
+  0g 0:00:00:07 DONE  ->  0 partidas
+
+Tentativa 2 — lista dirigida ao padrao corporativo (empresa/cidade/estacao + ano + sufixos), 532 candidatos:
+  $ john --format=netntlmv2 --wordlist=corp-pt.txt <hash>
+  0g 0:00:00:00 DONE  ->  0 partidas
+
+Conclusao:
+  A password do bruno.costa resistiu a ambos os ataques offline. Ao contrario da svc-backup
+  (Kerberoasting, padrao estacao+ano), nao segue um padrao obvio -> NetNTLMv2 nao rendeu credencial.
+
+  Isto NAO torna o LLMNR seguro: a captura aconteceu na mesma. O estrago foi limitado por
+  tres camadas independentes:
+   - o SO moderno (Win11 26300) ja nao envia NTLMv1 (nada de downgrade),
+   - a password nao e fraca (NTLMv2 nao caiu),
+   - a assinatura SMB no DC esta ligada (signing:True) -> relay para o DC bloqueado.
+  Com qualquer uma destas camadas em falta (conta fraca, OS antigo, SMB sem assinatura),
+  a mesma captura levaria a comprometimento. A correcao certa e desligar o LLMNR/NBT-NS.

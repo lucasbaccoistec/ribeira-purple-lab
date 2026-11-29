@@ -20,7 +20,7 @@ Do utilizador sem privilégios (`ana.teste`) até ao controlo do domínio `ribei
 | [AT-01](AT-01-reconhecimento.md) · Reconhecimento | T1018 · T1087.002 · T1069.002 | KALI → DC01 | — | **Feito** |
 | [AT-02](AT-02-kerberoasting.md) · Kerberoasting (svc-backup) | T1558.003 | KALI → DC01 | VULN-001 | **Feito** |
 | [AT-03](AT-03-abuso-acl.md) · Abuso de ACL (adm.ti) | T1098 | KALI → DC01 | VULN-002 | **Feito** |
-| AT-04 · AD CS ESC1 (cert de Administrator) | T1649 | KALI → DC01 | VULN-003 | Por fazer |
+| [AT-04](AT-04-adcs-esc1.md) · AD CS ESC1 (cert de Administrator) | T1649 | KALI → DC01 | VULN-003 | **Feito** |
 | AT-05 · LLMNR/NTLMv1 (captura) | T1557.001 | KALI → WS01 | VULN-004 | Por fazer |
 | AT-06 · Delegação → DCSync (domínio) | T1558 · T1003.006 | KALI → WS01 → DC01 | VULN-005 | Por fazer |
 
