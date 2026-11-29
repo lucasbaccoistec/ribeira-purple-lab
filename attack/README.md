@@ -18,7 +18,7 @@ Do utilizador sem privilégios (`ana.teste`) até ao controlo do domínio `ribei
 | Passo | Técnica ATT&CK | Origem → destino | Vuln. | Estado |
 | --- | --- | --- | --- | --- |
 | [AT-01](AT-01-reconhecimento.md) · Reconhecimento | T1018 · T1087.002 · T1069.002 | KALI → DC01 | — | **Feito** |
-| AT-02 · Kerberoasting (svc-backup) | T1558.003 | KALI → DC01 | VULN-001 | Por fazer |
+| [AT-02](AT-02-kerberoasting.md) · Kerberoasting (svc-backup) | T1558.003 | KALI → DC01 | VULN-001 | **Feito** |
 | AT-03 · Abuso de ACL (adm.ti) | T1222.001 | KALI → DC01 | VULN-002 | Por fazer |
 | AT-04 · AD CS ESC1 (cert de Administrator) | T1649 | KALI → DC01 | VULN-003 | Por fazer |
 | AT-05 · LLMNR/NTLMv1 (captura) | T1557.001 | KALI → WS01 | VULN-004 | Por fazer |
