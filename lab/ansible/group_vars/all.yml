@@ -48,6 +48,13 @@ ribeira_users:
   - { sam: diogo.lopes, first: Diogo, last: Lopes, department: Comercial }
   - { sam: eva.martins, first: Eva, last: Martins, department: TI }
 
+# ─── Configuração realista do posto de trabalho ───
+# O grupo de administração de TI (Admins-TI) é administrador local da WS01. É prática
+# comum nas empresas e, na prática, expande o alcance das contas de TI aos endpoints:
+# é o que dá à adm.ti (comprometida no AT-03) controlo da WS01 e liga o AT-06 (delegação).
+# Não é uma das 5 vulnerabilidades propositadas; é endereçada no hardening (semana 4). Reversível.
+ribeira_ws01_it_local_admin: true
+
 # ─── Vulnerabilidades propositadas (ver docs/vulnerability-register.md) ───
 # Cada uma liga-se por um interruptor ribeira_weak_<id>: true = vulnerável, false = corrigida.
 

@@ -15,3 +15,14 @@
     state: domain
     reboot: true
   no_log: true
+
+# Configuração realista (e arriscada): o grupo de TI é administrador local do posto de
+# trabalho. Dá à adm.ti (comprometida no AT-03) controlo da WS01 e abre o AT-06
+# (delegação sem restrições -> DCSync). Reversível pelo interruptor; endereçada no hardening.
+- name: 'Cenário — grupo Admins-TI como administrador local do posto de trabalho'
+  ansible.windows.win_group_membership:
+    name: Administrators
+    members:
+      - "{{ ribeira_netbios }}\\Admins-TI"
+    state: "{{ 'present' if ribeira_ws01_it_local_admin | bool else 'absent' }}"
+  tags: [ws01_local_admin]
