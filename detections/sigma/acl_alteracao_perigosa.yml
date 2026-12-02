@@ -1,0 +1,35 @@
+---
+title: Reposição de password por conta não autorizada
+id: 3aaac971-191e-479f-bd5f-37f3f734becc
+status: experimental
+description: >
+  Reposição de password de outra conta (evento 4724) feita por uma conta que não
+  pertence ao conjunto autorizado a geri-las (helpdesk / administração). Uma conta de
+  serviço — ou qualquer conta inesperada — a repor passwords é o sinal do abuso da ACL
+  ForceChangePassword: quem controla um membro do grupo de suporte toma contas privilegiadas.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: Lucas Bacco
+date: 2026-12-02
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4724
+  filter_autorizados:
+    SubjectUserName:
+      - Administrator
+      - adm.ti
+  condition: selection and not filter_autorizados
+fields:
+  - SubjectUserName
+  - TargetUserName
+falsepositives:
+  - Contas de helpdesk ou de administração legítimas que façam reposições de password;
+    acrescenta-as à lista filter_autorizados para as silenciar.
+level: high

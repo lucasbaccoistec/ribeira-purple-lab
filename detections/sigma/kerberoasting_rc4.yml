@@ -1,0 +1,36 @@
+---
+title: Kerberoasting — ticket de serviço Kerberos em RC4
+id: 7c13fa0a-1d55-48b0-a035-77864b1bab2e
+status: experimental
+description: >
+  Pedido de ticket de serviço Kerberos (evento 4769) cifrado em RC4 (0x17) para uma
+  conta de serviço. Num domínio moderno os tickets de serviço deviam ser AES; o RC4 é o
+  sinal clássico de Kerberoasting — o atacante força o RC4 para partir a password offline.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: Lucas Bacco
+date: 2026-12-02
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+  filter_maquina:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_*
+fields:
+  - ServiceName
+  - TargetUserName
+  - IpAddress
+  - TicketEncryptionType
+falsepositives:
+  - Aplicações ou sistemas antigos que ainda negoceiam RC4 legitimamente
+  - Contas de serviço cujo msDS-SupportedEncryptionTypes ainda não foi migrado para AES
+level: high

@@ -18,7 +18,12 @@
     "expandedSubtechniques": "annotated"
   },
   "hideDisabled": false,
-  "techniques": [],
+  "techniques": [
+    { "techniqueID": "T1558.003", "score": 100, "comment": "kerberoasting_rc4.yml" },
+    { "techniqueID": "T1098", "score": 100, "comment": "acl_alteracao_perigosa.yml" },
+    { "techniqueID": "T1649", "score": 100, "comment": "adcs_esc1_pedido.yml" },
+    { "techniqueID": "T1187", "score": 100, "comment": "delegacao_sem_restricoes.yml" }
+  ],
   "gradient": {
     "colors": ["#ff6666ff", "#ffe766ff", "#8ec843ff"],
     "minValue": 0,

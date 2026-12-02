@@ -1,0 +1,37 @@
+---
+title: AD CS ESC1 — certificado emitido com SAN de conta privilegiada
+id: 27c8c672-cb5b-4c1f-9b59-4b49a3984ede
+status: experimental
+description: >
+  Pedido ou emissão de certificado (eventos 4886/4887) em que o requerente fornece um
+  Subject Alternative Name (SAN) que identifica uma conta privilegiada diferente de si.
+  É a assinatura do ESC1: um utilizador comum pede um certificado "em nome de" um
+  administrador e usa-o para se autenticar como ele.
+references:
+  - https://attack.mitre.org/techniques/T1649/
+author: Lucas Bacco
+date: 2026-12-02
+tags:
+  - attack.credential-access
+  - attack.t1649
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4886
+      - 4887
+  selection_san_priv:
+    Attributes|contains:
+      - 'upn=administrator@'
+      - 'upn=adm.ti@'
+      - 'upn=krbtgt@'
+  condition: all of selection*
+fields:
+  - Requester
+  - Attributes
+falsepositives:
+  - Emissão legítima de certificados para contas privilegiadas por uma autoridade
+    controlada; acrescenta essas contas/fluxos ao filtro se forem esperados.
+level: high

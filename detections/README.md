@@ -41,6 +41,24 @@ O Chainsaw só compara os campos listados no seu ficheiro de mapeamento. Se a tu
 
 Só marques como coberta uma técnica depois de o `make check` passar com os casos `match` e `no-match`.
 
+## Cobertura por ataque
+
+Cada regra nasceu de um passo concreto da cadeia de ataque documentada em [`attack/`](../attack/). A tabela liga o ataque à técnica ATT&CK e à regra que o apanha.
+
+| Ataque | Técnica | Regra | Estado |
+| --- | --- | --- | --- |
+| Kerberoasting (ticket RC4 para a svc-backup) | [T1558.003](https://attack.mitre.org/techniques/T1558/003/) | `kerberoasting_rc4.yml` | testada (match + no-match) |
+| Abuso de ACL / reposicao de password (svc-backup repoe a adm.ti) | [T1098](https://attack.mitre.org/techniques/T1098/) | `acl_alteracao_perigosa.yml` | testada (match + no-match) |
+| AD CS ESC1 (certificado com SAN de administrator) | [T1649](https://attack.mitre.org/techniques/T1649/) | `adcs_esc1_pedido.yml` | testada (match + no-match) |
+| Delegacao sem restricoes + coacao (DC01$ autentica-se na WS01) | [T1187](https://attack.mitre.org/techniques/T1187/) | `delegacao_sem_restricoes.yml` | testada (match + no-match) |
+
+### Pontos cegos (e porque)
+
+Nem todo o passo do ataque deixa um evento fiavel. Estes ficam de fora, de propósito, e e importante saber porque:
+
+- **Enumeracao por LDAP (AT-01).** Consultar utilizadores, grupos e SPNs e trafego normal de qualquer maquina no dominio: nao ha um evento que distinga o atacante de uma aplicacao legitima sem gerar ruido a mais. A defesa aqui e reduzir o que se pode enumerar, nao tentar apanhar a consulta.
+- **LLMNR/NBT-NS poisoning (AT-05).** E um ataque de rede (a vitima e que fala primeiro); no Windows nao ha um evento limpo do lado do atacante. Trata-se com **prevencao** — desligar LLMNR e NBT-NS por GPO — e nao com uma regra de deteccao.
+
 ## Licenças
 
 O Chainsaw (GPL-3.0) e o respetivo ficheiro de mapeamento **não** estão neste repositório: o `make tools` descarrega-os para `.tools/` (que o Git ignora), com verificação do SHA-256.

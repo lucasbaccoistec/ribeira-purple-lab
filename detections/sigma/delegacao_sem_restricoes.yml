@@ -1,0 +1,34 @@
+---
+title: Controlador de domínio a autenticar-se numa estação (coação)
+id: 6768325f-2ae0-43a7-bcad-96b931f32a13
+status: experimental
+description: >
+  Logon de rede (4624) em que a conta de máquina de um Controlador de Domínio (DC01$)
+  se autentica numa estação de trabalho. Um DC não deve iniciar sessão em postos de
+  trabalho. É o sinal da coação usada no ataque de delegação sem restrições: o atacante
+  obriga o DC a autenticar-se na máquina que controla para lhe roubar o bilhete (TGT) e,
+  com ele, replicar o domínio (DCSync). O DCSync em si é furtivo (usa a identidade do
+  próprio DC), por isso a coação é o ponto de deteção mais fiável.
+references:
+  - https://attack.mitre.org/techniques/T1187/
+author: Lucas Bacco
+date: 2026-12-02
+tags:
+  - attack.credential-access
+  - attack.t1187
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    TargetUserName: 'DC01$'
+  condition: selection
+fields:
+  - TargetUserName
+  - IpAddress
+  - WorkstationName
+falsepositives:
+  - Em ambientes com vários DCs pode haver autenticações legítimas entre máquinas de DC;
+    esta regra deve correr apenas nos postos de trabalho (não-DC). Lista aqui os DCs esperados.
+level: high

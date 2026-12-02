@@ -15,3 +15,4 @@ ignore: |
   .venv/
   .tools/
   lab/ansible/collections/
+  detections/tests/.generated-mapping.yml

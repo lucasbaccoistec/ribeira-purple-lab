@@ -12,17 +12,45 @@
 #   name:     opcional, texto que aparece no relatório
 #
 # Regra da casa: toda a regra em detections/sigma/ precisa de pelo menos um caso "match".
-#
-# Exemplo (descomenta quando tiveres a regra e a amostra):
-#
-# cases:
-#   - name: Utilizador comum pede um ticket Kerberos de serviço (deve disparar)
-#     rule: kerberos_ticket_pedido_suspeito.yml
-#     sample: detections/samples/evtx/kerberos/ataque.evtx
-#     expect: match
-#   - name: Utilizador comum pede um ticket Kerberos de serviço (tráfego normal)
-#     rule: kerberos_ticket_pedido_suspeito.yml
-#     sample: detections/samples/evtx/kerberos/normal.evtx
-#     expect: no-match
 
-cases: []
+cases:
+  # ─── D-02 · Kerberoasting (AT-02, VULN-001) ───
+  - name: Kerberoasting — ticket de serviço em RC4 para a svc-backup (deve disparar)
+    rule: kerberoasting_rc4.yml
+    sample: detections/samples/evtx/kerberos/kerb-ataque.evtx
+    expect: match
+  - name: Tickets de serviço normais em AES (não deve disparar)
+    rule: kerberoasting_rc4.yml
+    sample: detections/samples/evtx/kerberos/kerb-normal.evtx
+    expect: no-match
+
+  # ─── D-03 · Abuso de ACL / reposição de password (AT-03, VULN-002) ───
+  - name: svc-backup repõe a password da adm.ti (deve disparar)
+    rule: acl_alteracao_perigosa.yml
+    sample: detections/samples/evtx/acl/acl-ataque.evtx
+    expect: match
+  - name: Administrator repõe a password de um funcionário (não deve disparar)
+    rule: acl_alteracao_perigosa.yml
+    sample: detections/samples/evtx/acl/acl-normal.evtx
+    expect: no-match
+
+  # ─── D-04 · AD CS ESC1 (AT-04, VULN-003) ───
+  - name: ana.teste pede certificado com SAN de administrator (deve disparar)
+    rule: adcs_esc1_pedido.yml
+    sample: detections/samples/evtx/adcs/adcs-ataque.evtx
+    expect: match
+    min_hits: 1
+  - name: ana.teste pede certificado para si própria (não deve disparar)
+    rule: adcs_esc1_pedido.yml
+    sample: detections/samples/evtx/adcs/adcs-normal.evtx
+    expect: no-match
+
+  # ─── D-06 · Delegação sem restrições / coação (AT-06, VULN-005) ───
+  - name: DC01$ autentica-se na WS01 — coação (deve disparar)
+    rule: delegacao_sem_restricoes.yml
+    sample: detections/samples/evtx/delegacao/delegacao-ataque.evtx
+    expect: match
+  - name: Logons normais na WS01, sem o DC (não deve disparar)
+    rule: delegacao_sem_restricoes.yml
+    sample: detections/samples/evtx/delegacao/delegacao-normal.evtx
+    expect: no-match
