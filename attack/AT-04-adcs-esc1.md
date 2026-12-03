@@ -74,6 +74,6 @@ O sinal de ouro é o **4887 em que quem pede (`ana.teste`) não é quem o certif
 
 ## Deteção e correção
 
-- **Regra Sigma:** `detections/sigma/adcs_esc1_pedido.yml` (estado: por fazer) — 4886/4887 em que o requerente difere do subject, ou emissão do modelo `RibeiraVPN` para contas privilegiadas.
+- **Regra Sigma:** `detections/sigma/adcs_esc1_pedido.yml` (estado: feita e testada — make check 8/8, CI verde) — 4886/4887 em que o requerente difere do subject, ou emissão do modelo `RibeiraVPN` para contas privilegiadas.
 - **Correção:** `hardening/` (semana 4) — tirar o *Enrollee Supplies Subject* do modelo, exigir aprovação de gestor, restringir a inscrição a quem precisa, e ativar a imposição forte de mapeamento (*StrongCertificateBindingEnforcement*).
 - **Re-teste:** repetir o `certipy req` como `ana.teste` e confirmar que o pedido com UPN de administrator é recusado.

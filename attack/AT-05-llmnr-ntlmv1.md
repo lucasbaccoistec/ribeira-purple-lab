@@ -67,6 +67,6 @@ Em `attack/evidence/AT-05/` (hash redigido):
 
 ## Deteção e correção
 
-- **Regra Sigma:** `detections/sigma/llmnr_nbtns.yml` (estado: por fazer) — deteção fraca no host; depende de auditoria NTLM (8004) ou de monitorização de rede. Documentar como *blind spot* assumido.
+- **Regra Sigma:** `detections/sigma/llmnr_nbtns.yml` (estado: ponto cego assumido — sem regra; ver detections/README.md) — deteção fraca no host; depende de auditoria NTLM (8004) ou de monitorização de rede. Documentar como *blind spot* assumido.
 - **Correção:** `hardening/` (semana 4) — desligar LLMNR (GPO *Turn off multicast name resolution*) e NBT-NS (nos adaptadores), e manter a assinatura SMB obrigatória. O NTLMv1 já está removido pelo SO, mas não se deve depender disso.
 - **Re-teste:** repetir o Responder depois da correção e confirmar que a WS01 já não responde a `\\srvfiles` (sem captura).

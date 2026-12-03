@@ -85,6 +85,6 @@ Todas repostas/removidas após a recolha de evidências (ver `hardening/` na sem
 
 ## Deteção e correção
 
-- **Regra Sigma:** `detections/sigma/delegacao_sem_restricoes.yml` (estado: por fazer) — 4662/replicação pedida por conta não-DC, e/ou 4624 de um DC numa estação.
+- **Regra Sigma:** `detections/sigma/delegacao_sem_restricoes.yml` (estado: feita e testada — make check 8/8, CI verde) — 4662/replicação pedida por conta não-DC, e/ou 4624 de um DC numa estação.
 - **Correção:** `hardening/` (semana 4) — remover a delegação sem restrições (usar constrained/RBCD, ou marcar contas sensíveis como "não pode ser delegada"), pôr DCs e contas privilegiadas no grupo **Protected Users**, aplicar modelo de administração por camadas (tiering), LAPS, e não pôr grupos de TI como admins locais dos postos.
 - **Re-teste:** repetir a coação + captura depois da correção e confirmar que já não há TGT do `DC01$` para apanhar.

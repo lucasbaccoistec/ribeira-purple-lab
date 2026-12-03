@@ -66,6 +66,6 @@ O sinal de Kerberoasting é o **RC4 (0x17)**: num domínio moderno os tickets de
 
 ## Deteção e correção
 
-- **Regra Sigma:** `detections/sigma/kerberoasting_rc4.yml` (estado: por fazer) — 4769 com `TicketEncryptionType = 0x17`, idealmente filtrando contas de serviço.
+- **Regra Sigma:** `detections/sigma/kerberoasting_rc4.yml` (estado: feita e testada — make check 8/8, CI verde) — 4769 com `TicketEncryptionType = 0x17`, idealmente filtrando contas de serviço.
 - **Correção:** `hardening/` (semana 4) — password longa e aleatória (ou gMSA, geridas pelo AD), forçar AES e desativar RC4, e privilégios mínimos para a conta.
 - **Re-teste:** repetir o GetUserSPNs depois da correção e confirmar que o ticket já vem em AES e que a password resiste ao mesmo ataque.

@@ -64,6 +64,6 @@ O sinal claro é o **4724 em que o autor e o alvo não combinam com o padrão no
 
 ## Deteção e correção
 
-- **Regra Sigma:** `detections/sigma/acl_alteracao_perigosa.yml` (estado: por fazer) — 4724/4738 em que o alvo é uma conta privilegiada e o autor não é helpdesk autorizado.
+- **Regra Sigma:** `detections/sigma/acl_alteracao_perigosa.yml` (estado: feita e testada — make check 8/8, CI verde) — 4724/4738 em que o alvo é uma conta privilegiada e o autor não é helpdesk autorizado.
 - **Correção:** `hardening/` (semana 4) — remover o `ForceChangePassword` do `Suporte-TI` sobre a `adm.ti`; separar contas de administração das que o suporte pode gerir; rever as ACL com BloodHound.
 - **Re-teste:** repetir o `net rpc password` como `svc-backup` e confirmar que já é recusado (acesso negado).
