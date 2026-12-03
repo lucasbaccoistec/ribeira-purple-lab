@@ -43,3 +43,4 @@ O que a correção não resolve e o que se recomenda a seguir.
 | Ficha | Vulnerabilidade | Gravidade antes → depois | Re-teste | Estado |
 | --- | --- | --- | --- | --- |
 | [H-01](H-01-kerberoasting.md) | VULN-001 Kerberoasting (svc-backup) | 8.8 Alta → 3.1 Baixa | passou (ataque falha: AES + 0/820 partidas) | Provada |
+| [H-02](H-02-abuso-acl.md) | VULN-002 Abuso de ACL (Suporte-TI → adm.ti) | 8.8 Alta → vetor eliminado (resíduo Baixo) | passou (ataque falha: Access Denied) | Provada |

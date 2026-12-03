@@ -54,3 +54,25 @@ Fica, porém, um sinal residual útil para o defensor: um pedido 4769 com **RC4 
 - **O pedido do ticket continua a ser possível** (qualquer utilizador autenticado pode pedir um TGS a qualquer SPN — é inerente ao Kerberos). O que a correção remove é a *utilidade* do ticket: AES + password aleatória tornam a quebra inviável.
 - **Recomendação seguinte (defesa em profundidade):** migrar a `svc-backup` para uma **gMSA** (Group Managed Service Account), em que o próprio AD gere e roda a password automaticamente (128 caracteres, muda sozinha). Elimina o risco humano de a password voltar a ser fraca e fecha de vez este tipo de achado.
 - **Ligação à cadeia:** a `svc-backup` é membro do `Suporte-TI`, que tem a ACL perigosa sobre a `adm.ti` (VULN-002). Corrigir a password fecha a *entrada* por Kerberoasting, mas o abuso de ACL trata-se na H-02.
+
+## Comandos
+
+> Os comandos `ansible`/`ansible-playbook` correm no **Mac**, a partir de `lab/ansible/` e com o `.venv` (ex.: `../../.venv/bin/ansible-playbook ...`); os de ataque (`net rpc password`, `impacket-*`, `hashcat`) correm no **Kali**.
+
+```bash
+# Atacar (AT-02, a partir do Kali, como ana.teste)
+impacket-GetUserSPNs -dc-ip 192.168.64.10 -request -outputfile h01.hash ribeira.test/ana.teste
+
+# Verificar a cifra da conta (no Mac, via Ansible como Administrator)
+ansible DC01 -i inventory.yml -m ansible.windows.win_shell \
+  -a "Get-ADUser svc-backup -Properties msDS-SupportedEncryptionTypes,PasswordLastSet | Format-List"
+# antes: SupportedEncryptionTypes = 4 (RC4) | depois: = 24 (AES)
+
+# Corrigir (password forte lida do ambiente, nunca no Git)
+export RIBEIRA_SVC_STRONG_PASSWORD="$(openssl rand -base64 33)"
+ansible-playbook -i inventory.yml site.yml --tags vuln_001 --limit DC01
+
+# Re-testar (partir o ticket AES256 com as mesmas listas do AT-02)
+hashcat -m 19700 h01.hash /home/lab/padroes-pt.txt   # Exhausted, 0/1
+hashcat -m 19700 h01.hash /home/lab/corp-pt.txt      # Exhausted, 0/1
+```
