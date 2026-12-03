@@ -42,4 +42,4 @@ O que a correção não resolve e o que se recomenda a seguir.
 
 | Ficha | Vulnerabilidade | Gravidade antes → depois | Re-teste | Estado |
 | --- | --- | --- | --- | --- |
-| *(por preencher)* | | | | |
+| [H-01](H-01-kerberoasting.md) | VULN-001 Kerberoasting (svc-backup) | 8.8 Alta → 3.1 Baixa | passou (ataque falha: AES + 0/820 partidas) | Provada |
