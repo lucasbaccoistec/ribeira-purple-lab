@@ -46,3 +46,4 @@ O que a correção não resolve e o que se recomenda a seguir.
 | [H-02](H-02-abuso-acl.md) | VULN-002 Abuso de ACL (Suporte-TI → adm.ti) | 8.8 Alta → vetor eliminado (resíduo Baixo) | passou (ataque falha: Access Denied) | Provada |
 | [H-03](H-03-adcs-esc1.md) | VULN-003 AD CS ESC1 (modelo RibeiraVPN) | 9.9 Crítica → vetor eliminado (resíduo Baixo) | passou (certipy: 0 modelos vulneráveis) | Provada |
 | [H-04](H-04-llmnr-ntlmv1.md) | VULN-004 LLMNR/NBT-NS/MDNS + NTLMv1 (WS01) | 6.4 Média → vetor eliminado (resíduo Baixo) | passou (Responder em silêncio) | Provada |
+| [H-05](H-05-delegacao.md) | VULN-005 Delegação sem restrições (WS01) | 8.0 Alta → vetor eliminado (resíduo Baixo) | passou (findDelegation: WS01 desaparece) | Provada |
