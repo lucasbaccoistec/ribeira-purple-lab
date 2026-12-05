@@ -2,7 +2,7 @@
 
 Laboratório de Active Directory **como código** para praticar o ciclo completo de um teste de intrusão: **Atacar, Detetar, Corrigir, Provar**. Corre num único Mac com Apple Silicon e usa só ferramentas gratuitas.
 
-> **Estado: semana 4 em curso (Corrigir e Provar).** O laboratório como código, a cadeia de ataque (AT-01 a AT-06) e a deteção como código estão feitos e testados (o `make check` passa e os GitHub Actions correm verdes). Falta corrigir cada falha e provar, repetindo o ataque, que deixa de funcionar, e escrever o relatório final. O estado de cada parte está na lista de entregáveis abaixo.
+> **Estado: semana 4 — correções feitas e provadas; a montar o relatório.** O laboratório como código, a cadeia de ataque (AT-01 a AT-06), a deteção como código e as **5 correções (todas provadas, antes e depois)** estão feitas e testadas (o `make check` passa e os GitHub Actions correm verdes). Falta o relatório em PDF, o vídeo e o README final. O estado de cada parte está na lista de entregáveis abaixo.
 
 
 
@@ -15,7 +15,7 @@ Monto uma empresa fictícia do Porto, a **Ribeira**, dentro do meu Mac. Ataco-a 
 - [x] **Laboratório como código** (`lab/`): três máquinas virtuais configuradas por Ansible, com as falhas propositadas registadas em [`docs/vulnerability-register.md`](docs/vulnerability-register.md).
 - [x] **Cadeia de ataque documentada** (`attack/`): do acesso inicial como utilizador sem privilégios até administrador do domínio, com a técnica MITRE ATT&CK, a evidência e a explicação de cada passo.
 - [x] **Deteção como código** (`detections/`): regras Sigma escritas por mim, testadas automaticamente contra eventos reais exportados do laboratório (GitHub Actions) e um mapa de cobertura no ATT&CK Navigator. São 4 regras (VULN-001, 002, 003 e 005); a VULN-004 (LLMNR/NTLMv1) é um ponto cego documentado em [`detections/README.md`](detections/README.md), não uma regra em falta.
-- [ ] **Correção e prova** (`hardening/`): uma correção por falha e a repetição do ataque a mostrar o antes e o depois. *(Em curso — semana 4.)*
+- [x] **Correção e prova** (`hardening/`): uma correção por falha e a repetição do ataque a mostrar o antes e o depois.
 - [ ] **Relatório de nível cliente** (`report/`): PDF com resumo executivo, achados com severidade (CVSS), evidência e remediação.
 
 ## Arquitetura
