@@ -1,14 +1,24 @@
 # Ribeira Purple Lab
 
+[![detections](https://github.com/lucasbaccoistec/ribeira-purple-lab/actions/workflows/detections.yml/badge.svg)](https://github.com/lucasbaccoistec/ribeira-purple-lab/actions/workflows/detections.yml)
+
 Laboratório de Active Directory **como código** para praticar o ciclo completo de um teste de intrusão: **Atacar, Detetar, Corrigir, Provar**. Corre num único Mac com Apple Silicon e usa só ferramentas gratuitas.
 
-> **Estado: semana 4 — correções feitas e provadas; a montar o relatório.** O laboratório como código, a cadeia de ataque (AT-01 a AT-06), a deteção como código e as **5 correções (todas provadas, antes e depois)** estão feitas e testadas (o `make check` passa e os GitHub Actions correm verdes). Falta o relatório em PDF, o vídeo e o README final. O estado de cada parte está na lista de entregáveis abaixo.
-
-
+> **Estado: projeto completo.** O ciclo **Atacar → Detetar → Corrigir → Provar** está fechado nas 5 vulnerabilidades: cadeia de ataque documentada (AT-01 a AT-06), 4 regras de deteção testadas automaticamente em CI, 5 correções provadas (antes e depois) e um relatório de nível cliente em PDF. O `make check` passa e os GitHub Actions correm verdes.
 
 ## A ideia numa frase
 
 Monto uma empresa fictícia do Porto, a **Ribeira**, dentro do meu Mac. Ataco-a como um atacante que já entrou numa estação de trabalho, escrevo as regras que apanham cada passo, corrijo as falhas e provo, repetindo o ataque, que a correção funciona.
+
+## Resultado
+
+- A partir da conta de **uma funcionária sem privilégios**, o domínio cai por **dois caminhos independentes** — um deles num **único passo** (um modelo de certificado mal configurado que deixa forjar a identidade de administrador).
+- As **5 vulnerabilidades** foram atacadas, detetadas (4 por regra Sigma testada em CI; a 5.ª é um ponto cego de rede, assumido e documentado), corrigidas e **provadas** repetindo o ataque — incluindo um caso em que o re-teste comportamental revelou que a primeira correção estava incompleta.
+- Tudo **como código** e reproduzível: o Ansible monta o laboratório do zero, os testes de deteção correm sozinhos (CI), e cada passo tem evidência do antes e do depois.
+
+## Demonstração
+
+Vídeo de ~3 minutos com a cadeia completa, do acesso inicial ao controlo do domínio, e a prova de que as correções funcionam: *(link a adicionar)*
 
 ## Entregáveis
 
@@ -16,7 +26,7 @@ Monto uma empresa fictícia do Porto, a **Ribeira**, dentro do meu Mac. Ataco-a 
 - [x] **Cadeia de ataque documentada** (`attack/`): do acesso inicial como utilizador sem privilégios até administrador do domínio, com a técnica MITRE ATT&CK, a evidência e a explicação de cada passo.
 - [x] **Deteção como código** (`detections/`): regras Sigma escritas por mim, testadas automaticamente contra eventos reais exportados do laboratório (GitHub Actions) e um mapa de cobertura no ATT&CK Navigator. São 4 regras (VULN-001, 002, 003 e 005); a VULN-004 (LLMNR/NTLMv1) é um ponto cego documentado em [`detections/README.md`](detections/README.md), não uma regra em falta.
 - [x] **Correção e prova** (`hardening/`): uma correção por falha e a repetição do ataque a mostrar o antes e o depois.
-- [ ] **Relatório de nível cliente** (`report/`): PDF com resumo executivo, achados com severidade (CVSS), evidência e remediação.
+- [x] **Relatório de nível cliente** (`report/`): [`relatorio.md`](report/relatorio.md) — resumo executivo, diagrama da cadeia, os 5 achados com CVSS, evidência, remediação e re-teste. Gera-se em PDF com `make report`.
 
 ## Arquitetura
 
@@ -46,7 +56,7 @@ Detalhes, endereços e recursos de cada máquina em [`docs/architecture.md`](doc
 | Estação de trabalho | Windows 11 Pro ARM64 (ISO oficial da Microsoft) |
 | Atacante | Kali Linux ARM64 (Impacket, NetExec, Certipy, BloodHound Community Edition) |
 | Automação do laboratório | Ansible, a partir do Mac |
-| Deteção | Sysmon, regras Sigma, Chainsaw, ATT&CK Navigator |
+| Deteção | Registo de Segurança do Windows, regras Sigma, Chainsaw, ATT&CK Navigator (Sysmon é opcional e não foi usado nestas regras) |
 | Testes automáticos | GitHub Actions |
 | Relatório | Markdown, convertido para PDF com Pandoc e Typst |
 
@@ -75,12 +85,12 @@ lab/          Ansible (lab/ansible) e scripts PowerShell (lab/scripts)
 attack/       cadeia de ataque, um ficheiro por passo (modelo em attack/_template.md)
 detections/   regras Sigma, amostras de eventos e testes automáticos
 hardening/    correções e re-testes
-report/       modelo do relatório e PDF final
+report/       relatório (relatorio.md), modelo e PDF gerado (make report)
 ```
 
-## Plano (4 semanas, cerca de 36 horas por semana)
+## Plano e execução (4 semanas, ~36 horas por semana)
 
-Versão completa: 5 falhas propositadas e uma cadeia de ataque de 6 passos. São cerca de 144 horas, 18 delas de folga.
+Versão completa: 5 falhas propositadas e uma cadeia de ataque de 6 passos. São cerca de 144 horas, 18 delas de folga. **Foi executada na íntegra — sem recorrer aos cortes previstos mais abaixo.**
 
 | Semana | Horas | Foco | No fim tem de existir |
 | --- | --- | --- | --- |
@@ -89,15 +99,15 @@ Versão completa: 5 falhas propositadas e uma cadeia de ataque de 6 passos. São
 | 3 | 30 + 6 de folga | Deteção como código e testes automáticos; começam as correções | 5 a 6 regras Sigma com casos de teste, `make check` a passar e uma ficha de correção por falha |
 | 4 | 30 + 6 de folga | Correção e prova, relatório, vídeo de 3 minutos e README final | O ataque falha depois da correção. Relatório em PDF, vídeo e README prontos |
 
-**Pontos de controlo:** no fim de cada semana confirmo a última coluna da tabela. Se faltar algo, aplico logo o corte seguinte, sem esperar pela semana seguinte.
+**Pontos de controlo:** no fim de cada semana confirmei a última coluna da tabela; se algo falhasse, o plano previa aplicar logo o corte seguinte, sem esperar pela semana seguinte.
 
-**Cortes, por esta ordem, se atrasar:**
+**Cortes previstos como contingência** (por esta ordem; não foram precisos):
 
 1. Sai o AD CS (bónus) e o que depende dele: ficam 5 passos e 4 falhas.
 2. Versão núcleo: 4 passos e 3 falhas.
 3. Versão mínima: 3 passos e 2 falhas.
 
-No quarto dia da semana 4 o âmbito congela: só falta provar e escrever. O plano ajusta-se ao resultado do teste de viabilidade (ver [`docs/week-0-log.md`](docs/week-0-log.md)).
+No quarto dia da semana 4 o âmbito congelava: a partir daí, só provar e escrever. O plano foi ajustado ao resultado do teste de viabilidade (ver [`docs/week-0-log.md`](docs/week-0-log.md)).
 
 ## Aviso legal
 
